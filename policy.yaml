@@ -1,0 +1,29 @@
+# Keys are stored as SHA-256 hashes. The demo keys are in the README; replace them for real use.
+teams:
+  disputes-ops:
+    key_sha256: c7d3bcd76d31ed8b7760c96ee2c7b910402310b10ee17bf390c81f2574b119bc
+    roles: [ops]
+    models: [local-extractive]
+    requests_per_minute: 30
+    monthly_budget_usd: 5.00
+  risk:
+    key_sha256: 3110beed182a89a2e9c628696c80769f3cfdc4b71266b2c43a2418ab058b9c63
+    roles: [ops, risk]
+    models: [local-extractive, bedrock-claude]
+    requests_per_minute: 60
+    monthly_budget_usd: 20.00
+models:
+  local-extractive:
+    provider: extractive
+    # Notional prices, so that cost tracking can be demonstrated without a paid model.
+    usd_per_1k_input: 0.001
+    usd_per_1k_output: 0.002
+  bedrock-claude:
+    provider: bedrock
+    model_id: SET_YOUR_BEDROCK_MODEL_ID
+    # Placeholders: set these to the current price of the model you choose.
+    usd_per_1k_input: 0.003
+    usd_per_1k_output: 0.015
+retrieval:
+  top_k: 3
+  min_coverage: 0.5
